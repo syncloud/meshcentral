@@ -5,13 +5,13 @@ local nginx = '1.30.7-alpine3.24';
 local debian = 'bookworm-slim';
 local alpine = '3.22.2';
 local browser = 'chrome';
-local platform = '25.09';
+local platform = '26.12.01';
 local node = '20.19.6-alpine3.22';
 local selenium = '4.35.0-20250828';
 local store_publisher = 'stable-346';
 local python = '3.12-slim-bookworm';
-local distro_default = 'bookworm';
-local distros = ['bookworm'];
+local distro_default = 'trixie';
+local distros = ['trixie', 'bookworm'];
 
 local build(arch, test_ui, dind) = [
   {
@@ -39,7 +39,7 @@ local build(arch, test_ui, dind) = [
              },
              {
                name: 'nginx test',
-               image: 'syncloud/platform-' + distro_default + '-' + arch + ':' + platform,
+               image: 'syncloud/platform-' + distro_default + ':' + platform,
                commands: [
                  './nginx/test.sh',
                ],
@@ -53,7 +53,7 @@ local build(arch, test_ui, dind) = [
              },
              {
                name: 'backend test',
-               image: 'syncloud/platform-' + distro_default + '-' + arch + ':' + platform,
+               image: 'syncloud/platform-' + distro_default + ':' + platform,
                commands: [
                  'backend/test.sh',
                ],
@@ -219,7 +219,7 @@ local build(arch, test_ui, dind) = [
     ] + [
       {
         name: name + '.' + distro + '.com',
-        image: 'syncloud/platform-' + distro + '-' + arch + ':' + platform,
+        image: 'syncloud/platform-' + distro + ':' + platform,
         privileged: true,
         volumes: [
           {
